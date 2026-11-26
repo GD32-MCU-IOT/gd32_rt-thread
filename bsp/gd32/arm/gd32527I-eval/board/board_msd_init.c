@@ -14,7 +14,6 @@
 #include <board.h>
 #include "drv_hard_i2c.h"
 #include "drv_spi.h"
-#include "drv_usart.h"
 
 #ifdef RT_USING_I2C
 /**

@@ -12,7 +12,6 @@
 #include <rthw.h>
 #include <rtthread.h>
 #include <board.h>
-#include "drv_usart.h"
 
 #ifdef RT_USING_SPI
 #include "drv_spi.h"

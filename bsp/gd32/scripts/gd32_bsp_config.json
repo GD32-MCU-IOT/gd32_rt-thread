@@ -42,7 +42,8 @@
         "gd32/arm/gd32f350r-eval",
         "gd32/arm/gd32e517z-eval",
         "gd32/arm/gd32307c-eval",
-        "gd32/arm/gd32h75ey-eval"
+        "gd32/arm/gd32h75ey-eval",
+        "gd32/arm/gd32e535v-eval"
 
       ]
     }
@@ -85,7 +86,8 @@
       "gd32f350r-eval",
       "gd32e517z-eval",
       "gd32307c-eval",
-      "gd32h75ey-eval"
+      "gd32h75ey-eval",
+      "gd32e535v-eval"
     ],
     "excluded_bsps": [],
     "toolchain": "sourcery-arm",

@@ -313,7 +313,8 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32F5xx \
  || defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32H75E \
  || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32F50x || defined SOC_SERIES_GD32G5x3 \
- || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC
+ || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC \
+ || defined SOC_SERIES_GD32E53x
     rt_uint32_t pin_pupd = 0, pin_odpp = 0;
 #endif
 
@@ -328,7 +329,8 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32F5xx \
  || defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32H75E \
  || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32F50x || defined SOC_SERIES_GD32G5x3 \
- || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC
+ || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC \
+ || defined SOC_SERIES_GD32E53x
         pin_mode = GPIO_MODE_OUTPUT;
 #else
     pin_mode = GPIO_MODE_OUT_PP;
@@ -341,7 +343,8 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32F5xx \
  || defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32H75E \
  || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32F50x || defined SOC_SERIES_GD32G5x3 \
- || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC
+ || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC \
+ || defined SOC_SERIES_GD32E53x
         pin_mode = GPIO_MODE_OUTPUT;
         pin_pupd = GPIO_PUPD_NONE;
         pin_odpp = GPIO_OTYPE_PP;
@@ -354,7 +357,8 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32F5xx \
  || defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32H75E \
  || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32F50x || defined SOC_SERIES_GD32G5x3 \
- || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC
+ || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC \
+ || defined SOC_SERIES_GD32E53x
         pin_mode = GPIO_MODE_OUTPUT;
         pin_pupd = GPIO_PUPD_NONE;
         pin_odpp = GPIO_OTYPE_OD;
@@ -367,7 +371,7 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32F5xx \
  || defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32H75E \
  || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32F50x || defined SOC_SERIES_GD32G5x3 \
- || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32W51x_F5HC
+ || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32W51x_F5HC || defined SOC_SERIES_GD32E53x
         pin_mode = GPIO_MODE_INPUT;
         pin_pupd = GPIO_PUPD_PULLUP | GPIO_PUPD_PULLDOWN;
 #elif defined SOC_SERIES_GD32M53x
@@ -382,7 +386,8 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32F5xx \
  || defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32H75E \
  || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32F50x || defined SOC_SERIES_GD32G5x3 \
- || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC
+ || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC \
+ || defined SOC_SERIES_GD32E53x
         pin_mode = GPIO_MODE_INPUT;
         pin_pupd = GPIO_PUPD_PULLUP;
 #else
@@ -394,7 +399,8 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32F5xx \
  || defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32H75E \
  || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32F50x || defined SOC_SERIES_GD32G5x3 \
- || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC
+ || defined SOC_SERIES_GD32H77x || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC \
+ || defined SOC_SERIES_GD32E53x
         pin_mode = GPIO_MODE_INPUT;
         pin_pupd = GPIO_PUPD_PULLDOWN;
 #else
@@ -406,7 +412,7 @@ static void gd32_pin_mode(rt_device_t dev, rt_base_t pin, rt_uint8_t mode)
     }
 
 #if defined SOC_SERIES_GD32F4xx || defined SOC_SERIES_GD32F5xx || defined SOC_SERIES_GD32E23x \
- || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32F3x0
+ || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32F3x0 || defined SOC_SERIES_GD32E53x
     gpio_mode_set(index->gpio_periph, pin_mode, pin_pupd, index->pin);
     if(pin_mode == GPIO_MODE_OUTPUT)
     {

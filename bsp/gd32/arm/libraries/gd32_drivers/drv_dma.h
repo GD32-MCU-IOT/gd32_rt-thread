@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2006-2024, RT-Thread Development Team
+ * Copyright (c) 2006-2026, RT-Thread Development Team
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -33,7 +33,7 @@
 #define GD32_DMA_DEINIT_IS_GLOBAL
 
 #elif defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3) \
-   || defined(SOC_SERIES_GD32M53x)
+   || defined(SOC_SERIES_GD32M53x) || defined(SOC_SERIES_GD32E53x)
 #define GD32_DMA_USING_DMAMUX
 
 #elif defined(SOC_SERIES_GD32L23x)
@@ -81,6 +81,21 @@
 #endif
 #ifndef DMA_PERIPH_WIDTH_32BIT
 #define DMA_PERIPH_WIDTH_32BIT               DMA_PERIPHERAL_WIDTH_32BIT
+#endif
+
+/* DMA address increment: newer DMA IP names it an address generation mode. */
+#ifndef DMA_MEMORY_INCREASE_ENABLE
+#define DMA_MEMORY_INCREASE_ENABLE           DMA_MEMORY_ADDRESS_INCREASE
+#define DMA_MEMORY_INCREASE_DISABLE          DMA_MEMORY_ADDRESS_FIXED
+#endif
+#ifndef DMA_PERIPH_INCREASE_DISABLE
+#define DMA_PERIPH_INCREASE_ENABLE           DMA_PERIPH_ADDRESS_INCREASE
+#define DMA_PERIPH_INCREASE_DISABLE          DMA_PERIPH_ADDRESS_FIXED
+#endif
+
+/* Channel control register: newer DMA IP splits it into CHXCTL0/CHXCTL1. */
+#if !defined(DMA_CHXCTL_FTFIE) && defined(DMA_CHXCTL0_FTFIE)
+#define DMA_CHXCTL_FTFIE                     DMA_CHXCTL0_FTFIE
 #endif
 
 /* Pre-FIFO DMA has no FIFO/transfer-access error bit, only a generic DMA_FLAG_ERR. */

@@ -207,7 +207,7 @@ struct rt_i2c_bus_device i2c5;
 #endif
 #elif defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x) \
    || defined(SOC_SERIES_GD32W51x_F5HC) || defined(SOC_SERIES_GD32L23x) || defined(SOC_SERIES_GD32F50x) \
-   || defined(SOC_SERIES_GD32G5x3)
+   || defined(SOC_SERIES_GD32G5x3) || defined(SOC_SERIES_GD32E53x)
 #define I2C_CTL1_REG(periph)                 I2C_CTL1(periph)
 #define I2C_CTL1_BYTENUM_GD                  I2C_CTL1_BYTENUM
 #define I2C_CTL1_RELOAD_GD                   I2C_CTL1_RELOAD
@@ -243,7 +243,8 @@ struct rt_i2c_bus_device i2c5;
 #define IS_I2C_LEGACY(periph)  (1)
 #elif defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32L23x) \
    || defined (SOC_SERIES_GD32F50x) || defined (SOC_SERIES_GD32G5x3) || defined (SOC_SERIES_GD32H77x) \
-   || defined (SOC_SERIES_GD32M53x) || defined (SOC_SERIES_GD32W51x_F5HC)
+   || defined (SOC_SERIES_GD32M53x) || defined (SOC_SERIES_GD32W51x_F5HC) \
+   || defined (SOC_SERIES_GD32E53x)
 #define IS_I2C_LEGACY(periph)  (0)
 #elif defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32E50x)
 #define IS_I2C_LEGACY(periph)  ((periph) == I2C0 || (periph) == I2C1)
@@ -266,7 +267,7 @@ struct rt_i2c_bus_device i2c5;
     defined(SOC_SERIES_GD32G5x3) || defined(SOC_SERIES_GD32H77x) || \
     defined(SOC_SERIES_GD32M53x) || defined(SOC_SERIES_GD32F5xx) || \
     defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32W51x_F5HC) || \
-    defined(SOC_SERIES_GD32E50x)
+    defined(SOC_SERIES_GD32E50x) || defined(SOC_SERIES_GD32E53x)
 #define GD32_I2C_HAS_NEW_IP
 #endif
 
@@ -578,7 +579,7 @@ static void gd32_i2c_dma_config_channel(struct dma_config *dma, uint32_t periph_
 
     rcu_periph_clock_enable(dma->rcu);
 #if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x) \
- || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3)
+ || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3) || defined(SOC_SERIES_GD32E53x)
     /* This DMA request path requires the DMAMUX clock. */
     rcu_periph_clock_enable(RCU_DMAMUX);
 #endif
@@ -645,6 +646,24 @@ static uint32_t gd32_i2c_new_frame_mode(struct rt_i2c_msg *msg, struct rt_i2c_ms
 
 #ifdef GD32_I2C_HAS_NEW_IP
 #if defined(BSP_USING_I2C_TX_DMA) || defined(BSP_USING_I2C_RX_DMA)
+static struct dma_config *gd32_i2c_new_get_dma(const struct gd32_i2c_bus *bus, uint8_t is_read)
+{
+    if (is_read)
+    {
+#ifdef BSP_USING_I2C_RX_DMA
+        return bus->dma_rx;
+#else
+        return RT_NULL;
+#endif
+    }
+
+#ifdef BSP_USING_I2C_TX_DMA
+    return bus->dma_tx;
+#else
+    return RT_NULL;
+#endif
+}
+
 /**
     * @brief  new I2C single-message transfer (DMA or polling).
     * @param  i2c_bus
@@ -719,7 +738,7 @@ static int gd32_i2c_new_msg_xfer(const struct gd32_i2c_bus *i2c_bus, struct rt_i
 
     if(use_dma)
     {
-        dma = is_read ? i2c_bus->dma_rx : i2c_bus->dma_tx;
+        dma = gd32_i2c_new_get_dma(i2c_bus, is_read);
         data_reg = is_read ? (uint32_t)&I2C_RDATA_GD(i2c_periph)
                            : (uint32_t)&I2C_TDATA_GD(i2c_periph);
         dma_direction = is_read ? DMA_PERIPH_TO_MEMORY : DMA_MEMORY_TO_PERIPH;
@@ -1161,20 +1180,18 @@ static rt_ssize_t gd32_i2c_legacy_dma_xfer(struct gd32_i2c_bus *gd32_i2c,
                     break;
                 }
 
-#ifdef BSP_USING_I2C_RX_DMA
-                if(!(msg->len >= I2C_DMA_TRANS_MIN_LEN && msg->len >= 2 && gd32_i2c->dma_rx != RT_NULL))
-#endif
+                /* Polling read: original flow */
+                /* address flag set means i2c slave sends ACK */
+                if(msg->len <= 2)
                 {
-                    if(msg->len <= 2)
-                    {
-                        i2c_ack_config(gd32_i2c->i2c_periph, I2C_ACK_DISABLE);
-                    }
-                    i2c_flag_clear(gd32_i2c->i2c_periph, I2C_FLAG_ADDSEND);
-                    if(msg->len == 1)
-                    {
-                        i2c_stop_on_bus(gd32_i2c->i2c_periph);
-                    }
+                    i2c_ack_config(gd32_i2c->i2c_periph, I2C_ACK_DISABLE);
                 }
+                i2c_flag_clear(gd32_i2c->i2c_periph, I2C_FLAG_ADDSEND);
+                if(msg->len == 1)
+                {
+                    i2c_stop_on_bus(gd32_i2c->i2c_periph);
+                }
+
             }
             else
             {
@@ -1300,7 +1317,7 @@ static rt_ssize_t gd32_i2c_new_dma_xfer(struct gd32_i2c_bus *gd32_i2c,
         struct rt_i2c_msg *next_msg = (i < num - 1) ? &msgs[i + 1] : RT_NULL;
         uint32_t frame_mode = gd32_i2c_new_frame_mode(msg, next_msg, i, num);
         uint8_t is_read = (msg->flags & RT_I2C_RD) != 0;
-        struct dma_config *dma = is_read ? gd32_i2c->dma_rx : gd32_i2c->dma_tx;
+        struct dma_config *dma = gd32_i2c_new_get_dma(gd32_i2c, is_read);
         uint8_t use_dma = (msg->len >= I2C_DMA_TRANS_MIN_LEN && dma != RT_NULL);
 
         if(gd32_i2c_new_msg_xfer(gd32_i2c, msg, frame_mode, is_read, use_dma) != 0)

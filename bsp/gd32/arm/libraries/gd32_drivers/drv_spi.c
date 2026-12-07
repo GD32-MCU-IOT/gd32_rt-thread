@@ -141,7 +141,7 @@ static const struct gd32_spi spi_bus_obj[] = {
     {
         .spi_periph = SPI1,
         .spi_clk = RCU_SPI1,
-#if defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32E50x)
+#if defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32E50x) || defined(SOC_SERIES_GD32E53x)
         .irqn = SPI1_I2S1ADD_IRQn,
 #else
         .irqn = SPI1_IRQn,
@@ -164,7 +164,7 @@ static const struct gd32_spi spi_bus_obj[] = {
     {
         .spi_periph = SPI2,
         .spi_clk = RCU_SPI2,
-#if defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32E50x)
+#if defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32E50x) || defined(SOC_SERIES_GD32E53x)
         .irqn = SPI2_I2S2ADD_IRQn,
 #else
         .irqn = SPI2_IRQn,
@@ -275,7 +275,7 @@ static void gd32_spi_dma_init(struct gd32_spi *spi_device)
     }
 
 #if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x) \
- || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3)
+ || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3) || defined(SOC_SERIES_GD32E53x)
     /* H7xx/F50x/G5x3 requires DMAMUX clock */
     rcu_periph_clock_enable(RCU_DMAMUX);
 #endif

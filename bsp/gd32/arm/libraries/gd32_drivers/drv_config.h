@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2006-2024 RT-Thread Development Team
+ * Copyright (c) 2006-2026 RT-Thread Development Team
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -27,6 +27,11 @@ extern "C" {
 #include "config/f50x/uart_config.h"
 #include "config/f50x/spi_config.h"
 #include "config/f50x/i2c_config.h"
+#elif defined(SOC_SERIES_GD32E53x)
+#include "config/e53x/dma_config.h"
+#include "config/e53x/uart_config.h"
+#include "config/e53x/spi_config.h"
+#include "config/e53x/i2c_config.h"
 #elif defined(SOC_SERIES_GD32W51x_F5HC)
 #include "config/w51x_f5hc/dma_config.h"
 #include "config/w51x_f5hc/uart_config.h"

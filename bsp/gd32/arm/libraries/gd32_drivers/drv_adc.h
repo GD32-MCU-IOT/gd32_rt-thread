@@ -6,6 +6,7 @@
  * Change Logs:
  * Date           Author       Notes
  * 2022-05-03     BruceOu      first implementation
+ * 2026-12-08     RT-Thread    pin init moved to board
  */
 
 #ifndef __DRV_ADC_H__
@@ -20,15 +21,23 @@
 extern "C" {
 #endif
 
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x)
+#define GD32_ADC_CHANNEL_COUNT    20
+#else
+#define GD32_ADC_CHANNEL_COUNT    16
+#endif
+
 /* gd32 adc dirver class */
 struct gd32_adc
 {
     uint32_t adc_periph;
     rcu_periph_enum adc_clk;
-    rt_base_t adc_pins[16];
     struct rt_adc_device *adc;
     char *device_name;
 };
+
+/* configure the analog pin of the ADC channel, implemented in board_msd_init.c */
+rt_err_t gd32_adc_gpio_init(rt_uint32_t adc_periph, rt_int8_t channel);
 
 #ifdef __cplusplus
 }

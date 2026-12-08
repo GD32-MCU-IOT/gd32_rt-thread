@@ -205,7 +205,7 @@ struct rt_i2c_bus_device i2c5;
 #define I2C_DMA_TRANSMIT_GD                  I2C2_DMA_TRANSMIT
 #define I2C_DMA_RECEIVE_GD                   I2C2_DMA_RECEIVE
 #endif
-#elif defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x) \
+#elif defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X) \
    || defined(SOC_SERIES_GD32W51x_F5HC) || defined(SOC_SERIES_GD32L23x) || defined(SOC_SERIES_GD32F50x) \
    || defined(SOC_SERIES_GD32G5x3)
 #define I2C_CTL1_REG(periph)                 I2C_CTL1(periph)
@@ -242,7 +242,7 @@ struct rt_i2c_bus_device i2c5;
    || defined (SOC_SERIES_GD32F20x) || defined (SOC_SERIES_GD32F10x)
 #define IS_I2C_LEGACY(periph)  (1)
 #elif defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32L23x) \
-   || defined (SOC_SERIES_GD32F50x) || defined (SOC_SERIES_GD32G5x3) || defined (SOC_SERIES_GD32H77x) \
+   || defined (SOC_SERIES_GD32F50x) || defined (SOC_SERIES_GD32G5x3) || defined (SOC_SERIES_GD32H77x_H78X) \
    || defined (SOC_SERIES_GD32M53x) || defined (SOC_SERIES_GD32W51x_F5HC)
 #define IS_I2C_LEGACY(periph)  (0)
 #elif defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32E50x)
@@ -263,7 +263,7 @@ struct rt_i2c_bus_device i2c5;
 /* GD32_I2C_HAS_NEW_IP: Platform has New I2C IP (use I2C_TDATA/I2C_RDATA registers) */
 #if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || \
     defined(SOC_SERIES_GD32L23x) || defined(SOC_SERIES_GD32F50x) || \
-    defined(SOC_SERIES_GD32G5x3) || defined(SOC_SERIES_GD32H77x) || \
+    defined(SOC_SERIES_GD32G5x3) || defined(SOC_SERIES_GD32H77x_H78X) || \
     defined(SOC_SERIES_GD32M53x) || defined(SOC_SERIES_GD32F5xx) || \
     defined(SOC_SERIES_GD32E51x) || defined(SOC_SERIES_GD32W51x_F5HC) || \
     defined(SOC_SERIES_GD32E50x)
@@ -577,7 +577,7 @@ static void gd32_i2c_dma_config_channel(struct dma_config *dma, uint32_t periph_
     gd32_dma_single_data_parameter_struct dma_init_struct;
 
     rcu_periph_clock_enable(dma->rcu);
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x) \
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X) \
  || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3)
     /* This DMA request path requires the DMAMUX clock. */
     rcu_periph_clock_enable(RCU_DMAMUX);
@@ -671,7 +671,7 @@ static int gd32_i2c_new_msg_xfer(const struct gd32_i2c_bus *i2c_bus, struct rt_i
     uint32_t dma_direction = 0;
     uint32_t dma_mode = 0;
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
 #ifdef RT_USING_CACHE
     /* D-Cache coherency variables for the cache-sensitive DMA path. */
     void *dma_aligned_buf = RT_NULL;
@@ -875,7 +875,7 @@ static int gd32_i2c_new_msg_xfer(const struct gd32_i2c_bus *i2c_bus, struct rt_i
         i2c_dma_disable_gd(i2c_periph, dma_mode);
     }
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
 #ifdef RT_USING_CACHE
     /* D-Cache coherency: for RX, invalidate and copy back if needed */
     if (use_dma && is_read && msg->len > 0)
@@ -901,7 +901,7 @@ error_exit_dma:
     i2c_dma_disable_gd(i2c_periph, dma_mode);
 error_exit:
     i2c_stop_on_bus_gd(i2c_periph);
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
 #ifdef RT_USING_CACHE
     if (dma_aligned_buf != RT_NULL)
     {

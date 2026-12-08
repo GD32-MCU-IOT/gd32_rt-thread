@@ -1,0 +1,56 @@
+/*###ICF### Section handled by ICF editor, don't touch! ****/
+/*-Editor annotation file-*/
+/* IcfEditorFile="$TOOLKIT_DIR$\config\ide\IcfEditor\cortex_v1_0.xml" */
+/*-Specials-*/
+define symbol __ICFEDIT_intvec_start__ = 0x08000000;
+/*-Memory Regions (from GD32H77x CMSIS reference)-*/
+define symbol __ICFEDIT_region_ENVM_start__    = 0x08000000;
+define symbol __ICFEDIT_region_ENVM_end__      = 0x081FFFFF;  /* 2MB ENVM flash */
+define symbol __ICFEDIT_region_FLASH_start__   = 0x08200000;
+define symbol __ICFEDIT_region_FLASH_end__     = 0x0097FFFF;  /* 7680KB external flash */
+define symbol __ICFEDIT_region_AXISRAM_start__ = 0x24000000;
+define symbol __ICFEDIT_region_AXISRAM_end__   = 0x2407FFFF;  /* 512KB AXI SRAM */
+define symbol __ICFEDIT_region_DTCMRAM_start__ = 0x20000000;
+define symbol __ICFEDIT_region_DTCMRAM_end__   = 0x2003FFFF;  /* 256KB DTCM RAM */
+define symbol __ICFEDIT_region_ITCMRAM_start__ = 0x00000000;
+define symbol __ICFEDIT_region_ITCMRAM_end__   = 0x0001FFFF;  /* 128KB ITCM RAM */
+define symbol __ICFEDIT_region_SRAM0_start__   = 0x30000000;
+define symbol __ICFEDIT_region_SRAM0_end__     = 0x30003FFF;  /* 16KB SRAM0 */
+define symbol __ICFEDIT_region_SRAM1_start__   = 0x30004000;
+define symbol __ICFEDIT_region_SRAM1_end__     = 0x30007FFF;  /* 16KB SRAM1 */
+/*-Sizes-*/
+define symbol __ICFEDIT_size_cstack__ = 0x400;
+define symbol __ICFEDIT_size_heap__   = 0x400;
+/**** End of ICF editor section. ###ICF###*/
+
+/* backward compatibility alias for board heap init code */
+define symbol __ICFEDIT_region_RAM_end__ = __ICFEDIT_region_AXISRAM_end__;
+export symbol __ICFEDIT_region_RAM_end__;
+
+define memory mem with size = 4G;
+define region ENVM_region    = mem:[from __ICFEDIT_region_ENVM_start__    to __ICFEDIT_region_ENVM_end__];
+define region FLASH_region   = mem:[from __ICFEDIT_region_FLASH_start__   to __ICFEDIT_region_FLASH_end__];
+define region AXISRAM_region = mem:[from __ICFEDIT_region_AXISRAM_start__ to __ICFEDIT_region_AXISRAM_end__];
+define region DTCMRAM_region = mem:[from __ICFEDIT_region_DTCMRAM_start__ to __ICFEDIT_region_DTCMRAM_end__];
+define region ITCMRAM_region = mem:[from __ICFEDIT_region_ITCMRAM_start__ to __ICFEDIT_region_ITCMRAM_end__];
+define region SRAM0_region   = mem:[from __ICFEDIT_region_SRAM0_start__   to __ICFEDIT_region_SRAM0_end__];
+define region SRAM1_region   = mem:[from __ICFEDIT_region_SRAM1_start__   to __ICFEDIT_region_SRAM1_end__];
+
+define block CSTACK    with alignment = 8, size = __ICFEDIT_size_cstack__   { };
+define block HEAP      with alignment = 8, size = __ICFEDIT_size_heap__     { };
+
+initialize by copy { readwrite };
+do not initialize  { section .noinit };
+
+keep { section FSymTab };
+keep { section VSymTab };
+keep { section .rti_fn* };
+place at address mem:__ICFEDIT_intvec_start__ { readonly section .intvec };
+
+place in ENVM_region    { readonly };
+place in AXISRAM_region { readwrite,
+                          block CSTACK, block HEAP };
+place in SRAM0_region { section .sram0,
+                        section .sram0* };
+place in SRAM1_region { section .sram1,
+                        section .sram1* };

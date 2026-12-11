@@ -1,0 +1,580 @@
+menu "Hardware Drivers Config"
+
+config SOC_SERIES_GD32H77x
+    bool
+    default y
+
+config SOC_GD32H77DI
+    bool
+    select SOC_SERIES_GD32H77x
+    select ARCH_ARM_CORTEX_M7
+    select RT_USING_COMPONENTS_INIT
+    select RT_USING_USER_MAIN
+    default y
+
+menu "Onboard Peripheral Drivers"
+    menuconfig BSP_USING_SPI_FLASH
+        bool "Enable SPI FLASH"
+        select BSP_USING_SPI
+        default n
+
+    if BSP_USING_SPI_FLASH
+        choice
+            prompt "Select SPI Bus"
+            default BSP_SPI_FLASH_ON_SPI0
+
+            config BSP_SPI_FLASH_ON_SPI0
+                bool "SPI0"
+                select BSP_USING_SPI0
+
+            config BSP_SPI_FLASH_ON_SPI1
+                bool "SPI1"
+                select BSP_USING_SPI1
+
+            config BSP_SPI_FLASH_ON_SPI2
+                bool "SPI2"
+                select BSP_USING_SPI2
+
+            config BSP_SPI_FLASH_ON_SPI3
+                bool "SPI3"
+                select BSP_USING_SPI3
+
+            config BSP_SPI_FLASH_ON_SPI4
+                bool "SPI4"
+                select BSP_USING_SPI4
+
+            config BSP_SPI_FLASH_ON_SPI5
+                bool "SPI5"
+                select BSP_USING_SPI5
+        endchoice
+    endif
+
+    menuconfig BSP_USING_EEPROM
+        bool "Enable I2C EEPROM"
+        select BSP_USING_I2C
+        default n
+
+    if BSP_USING_EEPROM
+        choice
+            prompt "Select I2C Bus"
+            default BSP_EEPROM_ON_I2C0
+
+            config BSP_EEPROM_ON_I2C0
+                bool "I2C0"
+                select BSP_USING_HARD_I2C0
+
+            config BSP_EEPROM_ON_I2C1
+                bool "I2C1"
+                select BSP_USING_HARD_I2C1
+
+            config BSP_EEPROM_ON_I2C2
+                bool "I2C2"
+                select BSP_USING_HARD_I2C2
+
+            config BSP_EEPROM_ON_I2C3
+                bool "I2C3"
+                select BSP_USING_HARD_I2C3
+        endchoice
+    endif
+
+    config BSP_USING_SDRAM
+        bool "Enable SDRAM"
+        default n
+endmenu
+
+menu "On-chip Peripheral Drivers"
+    config BSP_USING_GPIO
+        bool "Enable GPIO"
+        select RT_USING_PIN
+        default y
+
+    menuconfig BSP_USING_UART
+        bool "Enable UART"
+        default y
+        select RT_USING_SERIAL
+        if BSP_USING_UART
+            config BSP_SERIAL_USING_TX_DMA
+                bool
+
+            config BSP_USING_UART_TX_DMA
+                bool
+                select RT_SERIAL_USING_DMA
+                select BSP_SERIAL_USING_TX_DMA
+
+            config BSP_USING_UART_RX_DMA
+                bool
+                select RT_SERIAL_USING_DMA
+
+            config BSP_USING_UART0
+                bool "Enable USART0"
+                default y
+
+            config BSP_UART0_RX_USING_DMA
+                bool "Enable USART0 RX DMA"
+                depends on BSP_USING_UART0
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART0_TX_USING_DMA
+                bool "Enable USART0 TX DMA"
+                depends on BSP_USING_UART0
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_USING_UART1
+                bool "Enable USART1"
+                default n
+
+            config BSP_UART1_RX_USING_DMA
+                bool "Enable USART1 RX DMA"
+                depends on BSP_USING_UART1
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART1_TX_USING_DMA
+                bool "Enable USART1 TX DMA"
+                depends on BSP_USING_UART1
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_USING_UART2
+                bool "Enable USART2"
+                default n
+
+            config BSP_UART2_RX_USING_DMA
+                bool "Enable USART2 RX DMA"
+                depends on BSP_USING_UART2
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART2_TX_USING_DMA
+                bool "Enable USART2 TX DMA"
+                depends on BSP_USING_UART2
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_USING_UART3
+                bool "Enable UART3"
+                default n
+
+            config BSP_UART3_RX_USING_DMA
+                bool "Enable UART3 RX DMA"
+                depends on BSP_USING_UART3
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART3_TX_USING_DMA
+                bool "Enable UART3 TX DMA"
+                depends on BSP_USING_UART3
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_USING_UART4
+                bool "Enable UART4"
+                default n
+
+            config BSP_UART4_RX_USING_DMA
+                bool "Enable UART4 RX DMA"
+                depends on BSP_USING_UART4
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART4_TX_USING_DMA
+                bool "Enable UART4 TX DMA"
+                depends on BSP_USING_UART4
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_USING_UART5
+                bool "Enable USART5"
+                default n
+
+            config BSP_UART5_RX_USING_DMA
+                bool "Enable USART5 RX DMA"
+                depends on BSP_USING_UART5
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART5_TX_USING_DMA
+                bool "Enable USART5 TX DMA"
+                depends on BSP_USING_UART5
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_USING_UART6
+                bool "Enable UART6"
+                default n
+
+            config BSP_UART6_RX_USING_DMA
+                bool "Enable UART6 RX DMA"
+                depends on BSP_USING_UART6
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART6_TX_USING_DMA
+                bool "Enable UART6 TX DMA"
+                depends on BSP_USING_UART6
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_USING_UART7
+                bool "Enable UART7"
+                default n
+
+            config BSP_UART7_RX_USING_DMA
+                bool "Enable UART7 RX DMA"
+                depends on BSP_USING_UART7
+                select BSP_USING_UART_RX_DMA
+                default n
+
+            config BSP_UART7_TX_USING_DMA
+                bool "Enable UART7 TX DMA"
+                depends on BSP_USING_UART7
+                select BSP_USING_UART_TX_DMA
+                default n
+
+            config BSP_UART_POLL_TX_TIMEOUT_MS
+                int "Polling TX timeout in milliseconds"
+                range 100 10000
+                default 1000
+                help
+                    Timeout value for polling TX operations in milliseconds.
+
+            if BSP_USING_UART_TX_DMA
+                config BSP_UART_DMA_TX_THRESHOLD
+                    int "UART DMA TX minimum transfer length"
+                    range 1 256
+                    default 8
+                    help
+                        Transfers smaller than this will use polling mode.
+                        DMA mode is used when buffer length is greater than or equal to this value.
+            endif
+        endif
+
+    menuconfig BSP_USING_SPI
+        bool "Enable SPI BUS"
+        default n
+        select RT_USING_SPI
+        if BSP_USING_SPI
+            config BSP_USING_SPI_DMA
+                bool
+
+            config BSP_USING_SPI0
+                bool "Enable SPI0 BUS"
+                default n
+
+            config BSP_SPI0_USING_DMA
+                bool "Enable SPI0 DMA"
+                depends on BSP_USING_SPI0
+                select BSP_USING_SPI_DMA
+                default n
+
+            config BSP_USING_SPI1
+                bool "Enable SPI1 BUS"
+                default n
+
+            config BSP_SPI1_USING_DMA
+                bool "Enable SPI1 DMA"
+                depends on BSP_USING_SPI1
+                select BSP_USING_SPI_DMA
+                default n
+
+            config BSP_USING_SPI2
+                bool "Enable SPI2 BUS"
+                default n
+
+            config BSP_SPI2_USING_DMA
+                bool "Enable SPI2 DMA"
+                depends on BSP_USING_SPI2
+                select BSP_USING_SPI_DMA
+                default n
+
+            config BSP_USING_SPI3
+                bool "Enable SPI3 BUS"
+                default n
+
+            config BSP_SPI3_USING_DMA
+                bool "Enable SPI3 DMA"
+                depends on BSP_USING_SPI3
+                select BSP_USING_SPI_DMA
+                default n
+
+            config BSP_USING_SPI4
+                bool "Enable SPI4 BUS"
+                default n
+
+            config BSP_SPI4_USING_DMA
+                bool "Enable SPI4 DMA"
+                depends on BSP_USING_SPI4
+                select BSP_USING_SPI_DMA
+                default n
+
+            config BSP_USING_SPI5
+                bool "Enable SPI5 BUS"
+                default n
+
+            config BSP_SPI5_USING_DMA
+                bool "Enable SPI5 DMA"
+                depends on BSP_USING_SPI5
+                select BSP_USING_SPI_DMA
+                default n
+
+            if BSP_USING_SPI_DMA
+                config BSP_SPI_DMA_TRANS_MIN_LEN
+                    int "SPI DMA minimum transfer length"
+                    range 4 65535
+                    default 16
+                    help
+                        Transfers smaller than this will use polling mode.
+                        DMA mode is used when buffer length is greater than or equal to this value.
+
+                config BSP_SPI_DMA_TIMEOUT
+                    int "SPI DMA transfer timeout (ms)"
+                    range 1 60000
+                    default 1000
+                    help
+                        Maximum wait time for a SPI DMA transfer to complete.
+                        The driver reports a timeout once this limit is reached.
+            endif
+        endif
+
+    menuconfig BSP_USING_I2C
+        bool "Enable I2C BUS"
+        default n
+        select RT_USING_I2C
+        if BSP_USING_I2C
+            config BSP_USING_I2C_TX_DMA
+                bool
+
+            config BSP_USING_I2C_RX_DMA
+                bool
+
+            config BSP_USING_HARD_I2C0
+                bool "Enable I2C0 BUS"
+                default n
+
+            config BSP_I2C0_TX_USING_DMA
+                bool "Enable I2C0 TX DMA"
+                depends on BSP_USING_HARD_I2C0
+                select BSP_USING_I2C_TX_DMA
+                default n
+
+            config BSP_I2C0_RX_USING_DMA
+                bool "Enable I2C0 RX DMA"
+                depends on BSP_USING_HARD_I2C0
+                select BSP_USING_I2C_RX_DMA
+                default n
+
+            config BSP_USING_HARD_I2C1
+                bool "Enable I2C1 BUS"
+                default n
+
+            config BSP_I2C1_TX_USING_DMA
+                bool "Enable I2C1 TX DMA"
+                depends on BSP_USING_HARD_I2C1
+                select BSP_USING_I2C_TX_DMA
+                default n
+
+            config BSP_I2C1_RX_USING_DMA
+                bool "Enable I2C1 RX DMA"
+                depends on BSP_USING_HARD_I2C1
+                select BSP_USING_I2C_RX_DMA
+                default n
+
+            config BSP_USING_HARD_I2C2
+                bool "Enable I2C2 BUS"
+                default n
+
+            config BSP_USING_HARD_I2C3
+                bool "Enable I2C3 BUS"
+                default n
+        endif
+
+    menuconfig BSP_USING_ADC
+        bool "Enable ADC"
+        default n
+        select RT_USING_ADC
+        if BSP_USING_ADC
+            config BSP_USING_ADC0
+                bool "Enable ADC0 (14-bit)"
+                default n
+            config BSP_USING_ADC1
+                bool "Enable ADC1 (14-bit)"
+                default n
+            config BSP_USING_ADC2
+                bool "Enable ADC2 (12-bit)"
+                default n
+        endif
+
+    menuconfig BSP_USING_SDIO
+        bool "Enable SDIO"
+        default n
+        select RT_USING_SDIO
+        if BSP_USING_SDIO
+            menuconfig BSP_USING_SDIO0_STORAGE
+                bool "Enable SDIO0 Storage Device (eMMC or SD card)"
+                default n
+                help
+                  Select the storage device connected to SDIO0.
+                  eMMC and SD card share the same SDIO0 pins and are mutually exclusive.
+
+            if BSP_USING_SDIO0_STORAGE
+                choice
+                    prompt "Select SDIO0 storage type"
+                    default BSP_USING_EMMC
+
+                    config BSP_USING_EMMC
+                        bool "eMMC (up to 8-bit bus width)"
+
+                    config BSP_USING_SD
+                        bool "SD card (4-bit bus width, SDSC/SDHC/SDXC)"
+                endchoice
+            endif
+        endif
+
+    menuconfig BSP_USING_ETH
+        bool "Enable Ethernet"
+        default n
+        select RT_USING_LWIP
+        if BSP_USING_ETH
+            config BSP_USING_ETH0
+                bool "Enable ENET0"
+                default n
+            config BSP_USING_ETH1
+                bool "Enable ENET1"
+                default n
+        endif
+
+    config BSP_USING_OSPI
+        bool "Enable OSPI PSRAM"
+        select RT_USING_OSPI
+        default n
+
+    menuconfig BSP_USING_HWTIMER
+        bool "Enable Hardware Timer"
+        default n
+        select RT_USING_HWTIMER
+        if BSP_USING_HWTIMER
+            config BSP_USING_HWTIMER0
+                bool "Enable TIMER0"
+                default n
+            config BSP_USING_HWTIMER1
+                bool "Enable TIMER1"
+                default n
+            config BSP_USING_HWTIMER2
+                bool "Enable TIMER2"
+                default n
+        endif
+
+    menuconfig BSP_USING_PWM
+        bool "Enable PWM"
+        default n
+        select RT_USING_PWM
+        if BSP_USING_PWM
+            menuconfig BSP_USING_PWM0
+                bool "Enable timer0 output PWM"
+                default n
+                if BSP_USING_PWM0
+                    config BSP_USING_PWM0_CH1
+                        bool "Enable PWM0 channel1 (TIMER0_CH0, PA8)"
+                        default n
+
+                    config BSP_USING_PWM0_CH2
+                        bool "Enable PWM0 channel2 (TIMER0_CH1, PA9)"
+                        default n
+
+                    config BSP_USING_PWM0_CH3
+                        bool "Enable PWM0 channel3 (TIMER0_CH2, PA10)"
+                        default n
+
+                    config BSP_USING_PWM0_CH4
+                        bool "Enable PWM0 channel4 (TIMER0_CH3, PC7)"
+                        depends on !BSP_USING_ETH1 && !BSP_USING_UART5 && !BSP_USING_EMMC
+                        default y
+                endif
+
+            menuconfig BSP_USING_PWM2
+                bool "Enable timer2 output PWM"
+                default n
+                if BSP_USING_PWM2
+                    config BSP_USING_PWM2_CH1
+                        bool "Enable PWM2 channel1 (TIMER2_CH0, PB4)"
+                        depends on !BSP_USING_SPI2
+                        default n
+                    config BSP_USING_PWM2_CH2
+                        bool "Enable PWM2 channel2 (TIMER2_CH1, PB5)"
+                        depends on !BSP_USING_SPI2
+                        default n
+                    config BSP_USING_PWM2_CH3
+                        bool "Enable PWM2 channel3 (TIMER2_CH2, PB0)"
+                        default n
+                    config BSP_USING_PWM2_CH4
+                        bool "Enable PWM2 channel4 (TIMER2_CH3, PB1)"
+                        default n
+                endif
+
+            menuconfig BSP_USING_PWM7
+                bool "Enable timer7 output PWM"
+                default n
+                if BSP_USING_PWM7
+                    config BSP_USING_PWM7_CH1
+                        bool "Enable PWM7 channel1 (TIMER7_CH0, PC6)"
+                        depends on !BSP_USING_ETH1 && !BSP_USING_UART5 && !BSP_USING_EMMC
+                        default n
+
+                    config BSP_USING_PWM7_CH2
+                        bool "Enable PWM7 channel2 (TIMER7_CH1, PC7)"
+                        depends on !BSP_USING_PWM0_CH4 && !BSP_USING_ETH1 && !BSP_USING_UART5 && !BSP_USING_EMMC
+                        default n
+
+                    config BSP_USING_PWM7_CH3
+                        bool "Enable PWM7 channel3 (TIMER7_CH2, PC8)"
+                        depends on !BSP_USING_EMMC && !BSP_USING_SD
+                        default n
+
+                    config BSP_USING_PWM7_CH4
+                        bool "Enable PWM7 channel4 (TIMER7_CH3, PC9)"
+                        depends on !BSP_USING_EMMC && !BSP_USING_SD && !BSP_USING_HARD_I2C2
+                        default n
+                endif
+
+            menuconfig BSP_USING_PWM14
+                bool "Enable timer14 output PWM"
+                default n
+                if BSP_USING_PWM14
+                    config BSP_USING_PWM14_CH1
+                        bool "Enable PWM14 channel1 (TIMER14_CH0, PE9)"
+                        default n
+                    config BSP_USING_PWM14_CH2
+                        bool "Enable PWM14 channel2 (TIMER14_CH1, PE10)"
+                        default n
+                endif
+
+            menuconfig BSP_USING_PWM15
+                bool "Enable timer15 output PWM"
+                default n
+                if BSP_USING_PWM15
+                    config BSP_USING_PWM15_CH1
+                        bool "Enable PWM15 channel1 (TIMER15_CH0, PB8)"
+                        depends on !BSP_USING_EMMC
+                        default n
+                endif
+
+            menuconfig BSP_USING_PWM16
+                bool "Enable timer16 output PWM"
+                default n
+                if BSP_USING_PWM16
+                    config BSP_USING_PWM16_CH1
+                        bool "Enable PWM16 channel1 (TIMER16_CH0, PB9)"
+                        depends on !BSP_USING_EMMC
+                        default n
+                endif
+        endif
+
+    source "$(BSP_DIR)/../libraries/gd32_drivers/Kconfig"
+endmenu
+
+menu "Board extended module Drivers"
+endmenu
+
+endmenu

@@ -10,7 +10,7 @@
 extern EMAC_DMADESCTypeDef  *DMATxDescToSet;
 extern EMAC_DMADESCTypeDef  *DMARxDescToGet;
 
-#if defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H77x_H78X)
 
 #ifndef EMAC_PHY_LINK_TIMEOUT_TICK
 #define EMAC_PHY_LINK_TIMEOUT_TICK      (RT_TICK_PER_SECOND * 10)
@@ -165,7 +165,7 @@ rt_uint32_t EMAC_init(rt_uint32_t SystemCoreClock, uint32_t enet_periph, rt_uint
     enet_initpara_config(HALFDUPLEX_OPTION, ENET_CARRIERSENSE_DISABLE|ENET_RECEIVEOWN_ENABLE|ENET_BACKOFFLIMIT_10|ENET_DEFERRALCHECK_DISABLE);
 
     /*-------------------------------- Initialize ENET ------------------------------*/
-#if defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H77x_H78X)
     {
         enet_mediamode_enum mediamode = emac_get_phy_mediemode(enet_periph, phy_address);
 

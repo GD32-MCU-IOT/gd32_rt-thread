@@ -31,7 +31,7 @@
 
 /* Compatibility macros: unify H7xx vs non-H7xx SPI data register differences
  * (DMA request/subperiph/deinit macros live in drv_dma.h) */
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
 #define SPI_RXDATA_REG(periph)                      SPI_RDATA(periph)
 #define SPI_TXDATA_REG(periph)                      SPI_TDATA(periph)
 #else
@@ -274,7 +274,7 @@ static void gd32_spi_dma_init(struct gd32_spi *spi_device)
         rcu_periph_clock_enable(spi_device->dma_rx->rcu);
     }
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x) \
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X) \
  || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3)
     /* H7xx/F50x/G5x3 requires DMAMUX clock */
     rcu_periph_clock_enable(RCU_DMAMUX);
@@ -368,7 +368,7 @@ static rt_err_t spi_configure(struct rt_spi_device* device,
     }
 #endif
 
-#if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x)
+#if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x_H78X)
     /* data_width */
     if(configuration->data_width >=4 && configuration->data_width <= 32)
     {
@@ -409,7 +409,7 @@ static rt_err_t spi_configure(struct rt_spi_device* device,
         #if defined SOC_SERIES_GD32E23x || defined SOC_SERIES_GD32L23x || defined SOC_SERIES_GD32F3x0 \
          || defined SOC_SERIES_GD32M53x || defined SOC_SERIES_GD32W51x_F5HC
         spi_src = spi_periph == SPI0? CK_APB2:CK_APB1;
-        #elif defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H75E || defined SOC_SERIES_GD32H77x
+        #elif defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H75E || defined SOC_SERIES_GD32H77x_H78X
         /* SPI default clock source */
         if (spi_periph == SPI0 || spi_periph == SPI1 || spi_periph == SPI2)
         {
@@ -500,7 +500,7 @@ static rt_err_t spi_configure(struct rt_spi_device* device,
 #endif
     spi_crc_off(spi_periph);
 
-#if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x)
+#if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x_H78X)
     /* enable SPI byte access */
     spi_byte_access_enable(spi_periph);
     /* enable SPI NSS output */
@@ -568,7 +568,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
 
         LOG_D("spi DMA transfer start: %d", size);
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
         /* Cache-aligned DMA buffers (used when original buffers are not 32-byte aligned) */
         void *dma_tx_buf = RT_NULL;
         void *dma_rx_buf = RT_NULL;
@@ -670,7 +670,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
             spi_dma_enable(spi_periph, SPI_DMA_TRANSMIT);
         }
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
         /* H7xx requires explicit master transfer start */
         spi_master_transfer_start(spi_periph, SPI_TRANS_START);
 #endif
@@ -703,7 +703,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
             {
 				LOG_E("%s DMA transfer timeout", spi_device->bus_name);
                 gd32_spi_dma_cleanup(spi_device, spi_periph);
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
                 if (dma_tx_buf != RT_NULL) rt_free_align(dma_tx_buf);
                 if (dma_rx_buf != RT_NULL) rt_free_align(dma_rx_buf);
 #endif
@@ -717,7 +717,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
         /* Disable DMA and clear flags */
         gd32_spi_dma_cleanup(spi_device, spi_periph);
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X)
         /* DCache coherency: invalidate RX buffer and copy back if re-aligned.
          * Must invalidate full cache lines (32 bytes) to avoid corrupting
          * adjacent heap metadata when size is not cache-line aligned. */
@@ -765,7 +765,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
 
                 /* Todo: replace register read/write by gd32f4 lib */
                 /* Wait until the transmit buffer is empty */
-                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x)
+                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x_H78X)
                 spi_master_transfer_start(spi_periph, SPI_TRANS_START);
                 if (gd32_spi_wait_flag(spi_periph, SPI_FLAG_TP) != RT_EOK)
                 {
@@ -783,7 +783,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
                 spi_i2s_data_transmit(spi_periph, data);
 
                 /* Wait until a data is received */
-                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x)
+                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x_H78X)
                 if (gd32_spi_wait_flag(spi_periph, SPI_FLAG_RP) != RT_EOK)
                 {
                     ret = -RT_ETIMEOUT;
@@ -822,7 +822,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
                 }
 
                 /* Wait until the transmit buffer is empty */
-                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x)
+                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x_H78X)
                 spi_master_transfer_start(spi_periph, SPI_TRANS_START);
                 if (gd32_spi_wait_flag(spi_periph, SPI_FLAG_TP) != RT_EOK)
                 {
@@ -840,7 +840,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
                 spi_i2s_data_transmit(spi_periph, data);
 
                 /* Wait until a data is received */
-                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x)
+                #if defined (SOC_SERIES_GD32H7xx) || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x_H78X)
                 if (gd32_spi_wait_flag(spi_periph, SPI_FLAG_RP) != RT_EOK)
                 {
                     ret = -RT_ETIMEOUT;
@@ -862,7 +862,7 @@ static rt_ssize_t spixfer(struct rt_spi_device* device, struct rt_spi_message* m
                 }
             }
         }
-        #if defined SOC_SERIES_GD32H7xx || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x)
+        #if defined SOC_SERIES_GD32H7xx || defined (SOC_SERIES_GD32H75E) || defined (SOC_SERIES_GD32H77x_H78X)
         else if(config->data_width <= 32)
         {
             const rt_uint32_t * send_ptr = message->send_buf;

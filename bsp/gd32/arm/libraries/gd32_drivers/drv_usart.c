@@ -36,7 +36,7 @@
 #endif
 
 /* USART data register address macros for DMA configuration */
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x) \
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H75E) || defined(SOC_SERIES_GD32H77x_H78X) \
  || defined(SOC_SERIES_GD32W51x_F5HC) || defined(SOC_SERIES_GD32L23x) || defined(SOC_SERIES_GD32G5x3)
 /* These series have separate USART transmit/receive data registers */
 #define USART_DATA_TX(usartx) (&USART_TDATA(usartx))
@@ -756,7 +756,7 @@ static rt_err_t gd32_uart_control(struct rt_serial_device *serial, int cmd, void
             usart_dma_receive_config(uart->uart_periph, USART_RECEIVE_DMA_DISABLE);
             gd32_dma_deinit(uart->dma_rx->periph, uart->dma_rx->channel);
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E)
             /* Free cache-aligned DMA buffer */
             if (uart->dma_rx_buffer != RT_NULL)
             {
@@ -934,7 +934,7 @@ static void gd32_dma_config(struct rt_serial_device *serial, rt_ubase_t flag)
     struct gd32_uart *uart = (struct gd32_uart *) serial->parent.user_data;
     struct rt_serial_rx_fifo *rx_fifo = (struct rt_serial_rx_fifo *)serial->serial_rx;
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E)
     /*
      * Allocate cache-line aligned DMA buffer to avoid D-Cache coherency issues.
      * ARM Cortex-M7 cache line is 32 bytes. If the DMA buffer shares a cache line
@@ -979,13 +979,13 @@ static void gd32_dma_config(struct rt_serial_device *serial, rt_ubase_t flag)
     /* DMA clock enable */
     rcu_periph_clock_enable(uart->dma_rx->rcu);
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E) \
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E) \
  || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3)
     /* enable DMAMUX clock */
     rcu_periph_clock_enable(RCU_DMAMUX);
 #endif
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E)
     /* clean d-cache */
     rt_hw_cpu_dcache_ops(RT_HW_CACHE_FLUSH, uart->dma_rx_buffer, serial->config.bufsz);
     /* rx dma config */
@@ -1016,7 +1016,7 @@ static void gd32_dma_tx_config(struct rt_serial_device *serial, rt_ubase_t flag)
     /* DMA clock enable */
     rcu_periph_clock_enable(uart->dma_tx->rcu);
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E) \
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E) \
  || defined(SOC_SERIES_GD32F50x) || defined(SOC_SERIES_GD32G5x3)
     /* enable DMAMUX clock */
     rcu_periph_clock_enable(RCU_DMAMUX);
@@ -1165,7 +1165,7 @@ static void dma_recv_isr(struct rt_serial_device *serial, rt_uint8_t isr_flag)
     rt_size_t recv_len = 0;
     rt_size_t counter;
 
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E)
     struct rt_serial_rx_fifo *rx_fifo = (struct rt_serial_rx_fifo *)serial->serial_rx;
 #endif
 
@@ -1197,7 +1197,7 @@ static void dma_recv_isr(struct rt_serial_device *serial, rt_uint8_t isr_flag)
 
     if (recv_len)
     {
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E)
         /* Invalidate DMA buffer cache, then copy to rx_fifo->buffer */
         rt_size_t recv_start = uart->setting_recv_len - uart->last_recv_index;
         rt_hw_cpu_dcache_ops(RT_HW_CACHE_INVALIDATE, uart->dma_rx_buffer, serial->config.bufsz);

@@ -48,7 +48,7 @@ extern "C" {
 #include "config/h7xx/spi_config.h"
 #include "config/h7xx/i2c_config.h"
 #include "config/h7xx/pwm_config.h"
-#elif defined(SOC_SERIES_GD32H77x)
+#elif defined(SOC_SERIES_GD32H77x_H78X)
 #include "config/h77x/dma_config.h"
 #include "config/h77x/uart_config.h"
 #include "config/h77x/spi_config.h"

@@ -124,7 +124,7 @@ static rt_bool_t gd32_pwm_is_advanced(rt_uint32_t timer_periph)
 /* timers with the POEN bit in TIMERx_CCHP */
 static rt_bool_t gd32_pwm_has_primary_output(rt_uint32_t timer_periph)
 {
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
     return (timer_periph == TIMER0 || timer_periph == TIMER7 || timer_periph == TIMER14 ||
             timer_periph == TIMER15 || timer_periph == TIMER16 || timer_periph == TIMER40 ||
             timer_periph == TIMER41 || timer_periph == TIMER42 || timer_periph == TIMER43 ||
@@ -137,7 +137,7 @@ static rt_bool_t gd32_pwm_has_primary_output(rt_uint32_t timer_periph)
 /* GD32H7xx/H77x: TIMER0/7 MCH0~3 and TIMER14~16/40~44 MCH0; others: TIMER0/7 CH0~2 */
 static rt_bool_t gd32_pwm_has_complementary(rt_uint32_t timer_periph, rt_uint16_t channel)
 {
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
     if (gd32_pwm_is_advanced(timer_periph))
     {
         return RT_TRUE;
@@ -155,7 +155,7 @@ static rt_uint32_t gd32_pwm_clock_get(rt_uint32_t timer_periph)
     rt_uint32_t ahb_clk = rcu_clock_freq_get(CK_AHB);
     rt_uint32_t apb_clk;
 
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
     if (timer_periph == TIMER0 || timer_periph == TIMER7 || timer_periph == TIMER14 ||
         timer_periph == TIMER15 || timer_periph == TIMER16 || timer_periph == TIMER40 ||
         timer_periph == TIMER41 || timer_periph == TIMER42 || timer_periph == TIMER43 ||
@@ -172,7 +172,7 @@ static rt_uint32_t gd32_pwm_clock_get(rt_uint32_t timer_periph)
         apb_clk = rcu_clock_freq_get(CK_APB1);
     }
 
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
     if (RCU_CFG1 & RCU_CFG1_TIMERSEL)
     {
         return (apb_clk * 4 >= ahb_clk) ? ahb_clk : apb_clk * 4;
@@ -393,7 +393,7 @@ static rt_err_t gd32_hw_pwm_init(struct gd32_pwm *pwm)
         timer_channel_output_mode_config(pwm->timer_periph, channel, TIMER_OC_MODE_PWM0);
         timer_channel_output_shadow_config(pwm->timer_periph, channel, TIMER_OC_SHADOW_DISABLE);
 
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
         /* MCHx is independent after reset, select complementary mode for complementary output */
         if (gd32_pwm_has_complementary(pwm->timer_periph, channel))
         {
@@ -401,7 +401,7 @@ static rt_err_t gd32_hw_pwm_init(struct gd32_pwm *pwm)
         }
 #endif
 
-#ifdef SOC_SERIES_GD32H77x
+#ifdef SOC_SERIES_GD32H77x_H78X
         if (gd32_pwm_is_advanced(pwm->timer_periph))
         {
             timer_channel_primary_output_config(pwm->timer_periph, channel, ENABLE);

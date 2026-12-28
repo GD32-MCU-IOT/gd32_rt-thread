@@ -56,7 +56,7 @@ struct gd32_uart
 #endif
 #ifdef BSP_USING_UART_RX_DMA
     struct dma_config *dma_rx;
-#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x) || defined(SOC_SERIES_GD32H75E)
+#if defined(SOC_SERIES_GD32H7xx) || defined(SOC_SERIES_GD32H77x_H78X) || defined(SOC_SERIES_GD32H75E)
     /* Cache-aligned DMA buffer to avoid D-Cache coherency issues (Cortex-M7 only) */
     rt_uint8_t *dma_rx_buffer;
 #endif

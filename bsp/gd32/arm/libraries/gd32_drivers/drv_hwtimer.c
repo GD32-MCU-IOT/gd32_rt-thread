@@ -52,7 +52,7 @@ enum timer_index_E {
 #ifdef BSP_USING_HWTIMER7
     TIM7_INDEX,
 #endif
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
 #ifdef BSP_USING_HWTIMER14
     TIM14_INDEX,
 #endif
@@ -131,7 +131,7 @@ static void __set_timerx_freq(uint32_t timerx, uint32_t freq)
     uint32_t prescaler;
     uint32_t temp;
 
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
     if (timerx == TIMER0 || timerx == TIMER7 || timerx == TIMER14 \
         || timerx == TIMER15 || timerx == TIMER16 || timerx == TIMER40 \
         || timerx == TIMER41 || timerx == TIMER42 || timerx == TIMER43 \
@@ -337,7 +337,7 @@ static gd32_hwtimer_device g_gd32_hwtimer[] = {
         "timer5",
         {
              TIMER5,
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
              TIMER5_DAC_UDR_IRQn,
 #else
              TIMER5_IRQn,
@@ -387,7 +387,7 @@ static gd32_hwtimer_device g_gd32_hwtimer[] = {
         }
     },
 #endif
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
 #ifdef BSP_USING_HWTIMER14
     {
         "timer14",
@@ -789,7 +789,7 @@ void TIMER4_IRQHandler(void)
 #endif
 
 #ifdef BSP_USING_HWTIMER5
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
 void TIMER5_DAC_UDR_IRQHandler(void)
 #else
 void TIMER5_IRQHandler(void)
@@ -825,7 +825,7 @@ void TIMER7_UP_IRQHandler(void)
 }
 #endif
 
-#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x
+#if defined SOC_SERIES_GD32H7xx || defined SOC_SERIES_GD32H77x_H78X
 #ifdef BSP_USING_HWTIMER14
 void TIMER14_IRQHandler(void)
 {
